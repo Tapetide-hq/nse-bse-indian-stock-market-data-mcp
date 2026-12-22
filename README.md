@@ -33,15 +33,19 @@
 
 Tapetide is an **Indian stock market MCP server** that gives AI assistants live, structured data on every **NSE** and **BSE** listed company, from Nifty 50 and Sensex heavyweights to SME stocks. Connect it to **Claude**, **ChatGPT**, **Cursor**, **VS Code**, **Codex** or **Gemini CLI** and ask in plain English for share prices, quarterly financials, a 346-ratio stock screener, technical indicators, FII/DII flows, option chains and IV, corporate filings, IPOs, bulk deals and your portfolio P&L.
 
+**Add to Claude:** open the [Tapetide listing in Claude's directory](https://claude.ai/directory/connectors/tapetide), add it and sign in with Google. It works on the web and in the desktop app, with nothing to install.
+
 **One-line install** (Claude Code, with a free token from [tapetide.com/settings/tokens](https://tapetide.com/settings/tokens)):
 
 ```bash
 claude mcp add tapetide -e TAPETIDE_TOKEN=your_token_here -- npx -y tapetide-mcp
 ```
 
-Or skip the install entirely and add the remote server URL `https://mcp.tapetide.com/mcp` in claude.ai, ChatGPT, Grok or any client that supports remote MCP. You sign in with Google.
+Or skip the install entirely and add the remote server URL `https://mcp.tapetide.com/mcp` in ChatGPT, Gemini, Grok or any client that supports remote MCP. You sign in with Google.
 
-**62 tools** (69 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for 16 clients](https://tapetide.com/mcp)
+**62 tools** (69 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for every client](https://tapetide.com/mcp)
+
+**Want to test a trading strategy?** [Tapetide Backtesting](https://tapetide.com/backtest) is a separate MCP server that tests options, futures and stock strategies on past NSE and BSE data and reports profit or loss after fees. Runs need a paid plan. Add it [to Claude](https://claude.ai/directory/connectors/tapetide-backtesting), or use `https://backtest-mcp.tapetide.com/mcp` in other clients.
 
 ## Works with
 
@@ -61,9 +65,9 @@ Any other client that speaks the Model Context Protocol works too, over remote H
 
 ## Quick Start
 
-### Option 1: Remote MCP (No install — claude.ai, chatgpt.com, Grok, Gemini)
+### Option 1: Remote MCP (No install: Claude, ChatGPT, Grok, Gemini)
 
-Add this URL directly in your AI chat app:
+In Claude, add Tapetide from [its directory listing](https://claude.ai/directory/connectors/tapetide). In other chat apps, add this URL:
 
 ```
 https://mcp.tapetide.com/mcp
@@ -169,7 +173,7 @@ Same bridge, packaged for Python 3.10+ — [`tapetide-mcp` on PyPI](https://pypi
 ```
 ┌─────────────────┐     stdio (JSON-RPC)     ┌──────────────────┐     HTTPS      ┌─────────────────────┐
 │  AI Assistant   │ ◄──────────────────────► │  tapetide-mcp    │ ◄────────────► │  mcp.tapetide.com   │
-│  (Claude, etc.) │                           │  (npm package)   │                │  (Cloudflare Worker) │
+│  (Claude, etc.) │                           │  (npm package)   │                │  (remote server)     │
 └─────────────────┘                           └──────────────────┘                └─────────────────────┘
 ```
 
