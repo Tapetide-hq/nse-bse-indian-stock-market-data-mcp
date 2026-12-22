@@ -7,7 +7,7 @@
 <h1 align="center">Indian Stock Market MCP Server — NSE & BSE Data for Claude, ChatGPT & Cursor</h1>
 
 <p align="center">
-  <strong>The Indian stock market MCP server for NSE and BSE: 62 tools (69 including aliases) to search, screen and analyze about 8,000 listed stocks from Claude, ChatGPT, Cursor, VS Code, Codex, Gemini CLI and any MCP client.</strong>
+  <strong>The Indian stock market MCP server for NSE and BSE: 65 tools (72 including aliases) to search, screen and analyze about 8,000 listed stocks from Claude, ChatGPT, Cursor, VS Code, Codex, Gemini CLI and any MCP client.</strong>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
   <a href="https://tapetide.com/mcp">Documentation</a> •
   <a href="#quick-start">Quick Start</a> •
   <a href="#works-with">Client Setup Guides</a> •
-  <a href="#tools">62 Tools</a> •
+  <a href="#tools">65 Tools</a> •
   <a href="#example-prompts">Example Prompts</a> •
   <a href="https://www.npmjs.com/package/tapetide-mcp">npm</a> •
   <a href="https://pypi.org/project/tapetide-mcp/">PyPI</a>
@@ -33,15 +33,19 @@
 
 Tapetide is an **Indian stock market MCP server** that gives AI assistants live, structured data on every **NSE** and **BSE** listed company, from Nifty 50 and Sensex heavyweights to SME stocks. Connect it to **Claude**, **ChatGPT**, **Cursor**, **VS Code**, **Codex** or **Gemini CLI** and ask in plain English for share prices, quarterly financials, a 346-ratio stock screener, technical indicators, FII/DII flows, option chains and IV, corporate filings, IPOs, bulk deals and your portfolio P&L.
 
+**Add to Claude:** open the [Tapetide listing in Claude's directory](https://claude.ai/directory/connectors/tapetide), add it and sign in with Google. It works on the web and in the desktop app, with nothing to install.
+
 **One-line install** (Claude Code, with a free token from [tapetide.com/settings/tokens](https://tapetide.com/settings/tokens)):
 
 ```bash
 claude mcp add tapetide -e TAPETIDE_TOKEN=your_token_here -- npx -y tapetide-mcp
 ```
 
-Or skip the install entirely and add the remote server URL `https://mcp.tapetide.com/mcp` in claude.ai, ChatGPT, Grok or any client that supports remote MCP. You sign in with Google.
+Or skip the install entirely and add the remote server URL `https://mcp.tapetide.com/mcp` in ChatGPT, Gemini, Grok or any client that supports remote MCP. You sign in with Google.
 
-**62 tools** (69 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for 16 clients](https://tapetide.com/mcp)
+**65 tools** (72 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for every client](https://tapetide.com/mcp)
+
+**Want to test a trading strategy?** [Tapetide Backtesting](https://tapetide.com/backtest) is a separate MCP server that tests options, futures and stock strategies on past NSE and BSE data and reports profit or loss after fees. Runs need a paid plan. Add it [to Claude](https://claude.ai/directory/connectors/tapetide-backtesting), or use `https://backtest-mcp.tapetide.com/mcp` in other clients.
 
 ## Works with
 
@@ -61,9 +65,9 @@ Any other client that speaks the Model Context Protocol works too, over remote H
 
 ## Quick Start
 
-### Option 1: Remote MCP (No install — claude.ai, chatgpt.com, Grok, Gemini)
+### Option 1: Remote MCP (No install: Claude, ChatGPT, Grok, Gemini)
 
-Add this URL directly in your AI chat app:
+In Claude, add Tapetide from [its directory listing](https://claude.ai/directory/connectors/tapetide). In other chat apps, add this URL:
 
 ```
 https://mcp.tapetide.com/mcp
@@ -169,7 +173,7 @@ Same bridge, packaged for Python 3.10+ — [`tapetide-mcp` on PyPI](https://pypi
 ```
 ┌─────────────────┐     stdio (JSON-RPC)     ┌──────────────────┐     HTTPS      ┌─────────────────────┐
 │  AI Assistant   │ ◄──────────────────────► │  tapetide-mcp    │ ◄────────────► │  mcp.tapetide.com   │
-│  (Claude, etc.) │                           │  (npm package)   │                │  (Cloudflare Worker) │
+│  (Claude, etc.) │                           │  (npm package)   │                │  (remote server)     │
 └─────────────────┘                           └──────────────────┘                └─────────────────────┘
 ```
 
@@ -222,7 +226,7 @@ Generate a free personal token at [tapetide.com/settings/tokens](https://tapetid
 | `get_screener_ratios` | Search or browse the full 346-ratio catalog to get exact ratio names for a query. |
 | `get_trending_stocks` | Today's top gainers, losers, and most-active stocks from the Nifty 500. |
 
-### 📊 Company Analysis (10 tools)
+### 📊 Company Analysis (11 tools)
 
 | Tool | Description |
 |------|-------------|
@@ -236,8 +240,9 @@ Generate a free personal token at [tapetide.com/settings/tokens](https://tapetid
 | `get_forecasts` | Analyst EPS, revenue, EBITDA, net income, ROA, and ROE estimates against actuals — for spotting earnings surprises. |
 | `get_stock_events` | Sentiment-tagged news, corporate actions (dividends, splits, bonuses, AGMs), and filings (results, presentations, concall transcripts, annual reports). |
 | `get_stock_ownership` | Dividend history with yields + which mutual fund schemes hold the stock and at what share of AUM. |
+| `get_valuation_history` | P/E, P/B, and EV/EBITDA for each past day or month, with the results known at the time. |
 
-### 🏛️ Market-Wide Data (14 tools)
+### 🏛️ Market-Wide Data (15 tools)
 
 | Tool | Description |
 |------|-------------|
@@ -253,16 +258,18 @@ Generate a free personal token at [tapetide.com/settings/tokens](https://tapetid
 | `get_india_vix` | The India VIX fear gauge — latest level, daily change, recent history. |
 | `get_results_declared` | Companies that filed quarterly results in a time window, newest first, with filing time, revenue, and net profit. Pass up to 500 symbols to check just your own list. |
 | `get_lender_metrics` | Quarterly bank and NBFC metrics for one stock, each value with its filing date: gross and net NPA and capital ratios (banks), provisions, deposits, advances, borrowings, and a computed NIM. |
+| `get_sector_metrics` | Sector figures as companies state them: CRAR, CASA, and NIM for banks, NPA and AUM for NBFCs, embedded value and solvency for insurers, presales for developers. |
 | `get_index_performance` | Rank ~140 NSE indices by return over completed weeks or months. Filter to sectoral, broad, thematic, or strategy families — the right answer to "which sector led last month". |
 | `get_index_history` | OHLC level series plus PE/PB/dividend yield for a single index. The index counterpart of `get_price_history`. |
 
-### 💰 Mutual Funds (5 tools)
+### 💰 Mutual Funds (6 tools)
 
 | Tool | Description |
 |------|-------------|
 | `get_mutual_fund` | A scheme by name, scheme code, or ISIN: category, plans, latest NAV, trailing and calendar-year returns, expense ratio and its changes, objective, benchmark, riskometer, exit load, minimums, and fund managers, plus volatility, Sharpe, and Sortino computed from its NAVs. |
 | `get_mutual_fund_nav_history` | Daily NAV history of one plan, from as early as 1986. Long ranges come back as weekly, monthly, or quarterly period-end NAVs so they fit one page. |
 | `get_mutual_fund_portfolio` | A fund's month-end portfolio, every line with value and weight, plus asset-class, industry, market-cap, and debt-maturity summaries. Also shows what a fund bought and sold since an earlier month, and which funds hold a given stock. |
+| `get_mutual_fund_portfolio_turnover` | A fund's portfolio turnover ratio by month, for the whole portfolio and the equity part where given. |
 | `get_debt_securities` | The bonds and money-market paper that funds hold, by ISIN: issuer, type, coupon, maturity, latest credit rating with agency and date, and how many funds hold each. |
 | `screen_mutual_funds` | Rank and filter funds by category, fund house, benchmark, 1/3/5-year returns against the benchmark, expense ratio, and average AUM, or compare up to 10 schemes side by side. A single category adds its quartiles. |
 

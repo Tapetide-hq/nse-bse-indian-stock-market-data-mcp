@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.tapetide/stock-research-mcp",
   "title": "Tapetide - Indian Stock Market MCP",
-  "description": "62 tools for ~8,000 NSE & BSE stocks: quotes, screener, financials, filings, FII/DII, options",
+  "description": "NSE & BSE stocks: quotes, financials, 346-ratio screener, filings, FII/DII, options, mutual funds",
   "websiteUrl": "https://tapetide.com/mcp",
   "repository": {
     "url": "https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp",
     "source": "github"
   },
-  "version": "1.0.14",
+  "version": "1.0.15",
   "remotes": [
     {
       "type": "streamable-http",
