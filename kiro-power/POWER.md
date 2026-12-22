@@ -23,7 +23,7 @@ keywords:
 
 # Tapetide — Indian Stock Market (NSE & BSE)
 
-This power connects Kiro to Indian stock market data through the Tapetide MCP server: 62 tools covering about 8,000 NSE and BSE listed companies, from Nifty 50 large caps to SME stocks.
+This power connects Kiro to Indian stock market data through the Tapetide MCP server: 65 tools covering about 8,000 NSE and BSE listed companies, from Nifty 50 large caps to SME stocks.
 
 ## Setup
 
