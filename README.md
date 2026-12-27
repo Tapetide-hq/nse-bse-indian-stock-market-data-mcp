@@ -1,35 +1,39 @@
-<p align="center">
-  <a href="https://tapetide.com/mcp">
-    <img src="https://assets.tapetide.com/logo-filled-tight.svg" alt="Tapetide — Indian Stock Market MCP Server" width="80" />
-  </a>
-</p>
-
-<h1 align="center">Indian Stock Market MCP Server — NSE & BSE Data for Claude, ChatGPT & Cursor</h1>
-
-<p align="center">
-  <strong>The Indian stock market MCP server for NSE and BSE: 65 tools (72 including aliases) to search, screen and analyze about 8,000 listed stocks from Claude, ChatGPT, Cursor, VS Code, Codex, Gemini CLI and any MCP client.</strong>
-</p>
-
-<p align="center">
+<div align="center">
+  <a href="https://tapetide.com/mcp"><img src="https://assets.tapetide.com/logo-filled-tight.svg" alt="Tapetide" height="72"></a>
+  <h1>Indian Stock Market MCP Server: NSE & BSE Data for Claude, ChatGPT & Cursor</h1>
+  <p><strong>Ask your AI assistant about any of about 8,000 NSE and BSE stocks.</strong><br>
+    65 tools (72 including aliases) for prices, financials, a 346-ratio screener, FII/DII flows, options, mutual funds and filings.</p>
+  <p>
+    <a href="https://claude.ai/directory/connectors/tapetide"><img src="docs/images/button-claude.svg" alt="Add to Claude" height="44"></a>
+    <a href="https://tapetide.com/settings/tokens"><img src="docs/images/button-token.svg" alt="Get a free token" height="44"></a>
+    <a href="https://tapetide.com/mcp"><img src="docs/images/button-guides.svg" alt="Setup guides" height="44"></a>
+  </p>
+  <p>
   <a href="https://www.npmjs.com/package/tapetide-mcp"><img src="https://img.shields.io/npm/v/tapetide-mcp?label=npm" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/tapetide-mcp"><img src="https://img.shields.io/npm/dm/tapetide-mcp" alt="npm downloads" /></a>
   <a href="https://pypi.org/project/tapetide-mcp/"><img src="https://img.shields.io/pypi/v/tapetide-mcp?label=pypi" alt="PyPI version" /></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.tapetide/stock-research-mcp"><img src="https://img.shields.io/badge/MCP%20Registry-com.tapetide%2Fstock--research--mcp-blue" alt="Official MCP Registry" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License" /></a>
   <a href="https://glama.ai/mcp/servers/Tapetide-hq/nse-bse-indian-stock-market-data-mcp"><img src="https://glama.ai/mcp/servers/Tapetide-hq/nse-bse-indian-stock-market-data-mcp/badges/score.svg" alt="nse-bse-indian-stock-market-data-mcp MCP server" /></a>
-</p>
+  </p>
+  <p>
+    <a href="https://tapetide.com/mcp">Website</a> ·
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#works-with">Setup guides</a> ·
+    <a href="#tools">65 tools</a> ·
+    <a href="#example-prompts">Example prompts</a> ·
+    <a href="https://www.youtube.com/watch?v=YkykP5yoyhs">Video</a> ·
+    <a href="https://tapetide.com/pricing">Pricing</a> ·
+    <a href="https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp">Backtesting MCP</a>
+  </p>
+</div>
 
 <p align="center">
-  <a href="https://tapetide.com/mcp">Documentation</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#works-with">Client Setup Guides</a> •
-  <a href="#tools">65 Tools</a> •
-  <a href="#example-prompts">Example Prompts</a> •
-  <a href="https://www.npmjs.com/package/tapetide-mcp">npm</a> •
-  <a href="https://pypi.org/project/tapetide-mcp/">PyPI</a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg">
+    <img src="docs/images/hero-light.svg" alt="An AI assistant screens NSE and BSE stocks for ROCE over 30%, little debt and a P/E under 25, and lists TCS, Infosys, ITC, LIC, Coal India and HCL Technologies" width="100%">
+  </picture>
 </p>
-
----
 
 Tapetide is an **Indian stock market MCP server** that gives AI assistants live, structured data on every **NSE** and **BSE** listed company, from Nifty 50 and Sensex heavyweights to SME stocks. Connect it to **Claude**, **ChatGPT**, **Cursor**, **VS Code**, **Codex** or **Gemini CLI** and ask in plain English for share prices, quarterly financials, a 346-ratio stock screener, technical indicators, FII/DII flows, option chains and IV, corporate filings, IPOs, bulk deals and your portfolio P&L.
 
@@ -45,9 +49,82 @@ Or skip the install entirely and add the remote server URL `https://mcp.tapetide
 
 **65 tools** (72 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for every client](https://tapetide.com/mcp)
 
-**Want to test a trading strategy?** [Tapetide Backtesting](https://tapetide.com/backtest) is a separate MCP server that tests options, futures and stock strategies on past NSE and BSE data and reports profit or loss after fees. Runs need a paid plan. The open-source package is [Indian Stock Market Strategy Backtesting MCP](https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp). Add it [to Claude](https://claude.ai/directory/connectors/tapetide-backtesting), or use `https://backtest-mcp.tapetide.com/mcp` in other clients.
+## What you can ask
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/tools-dark.svg">
+    <img src="docs/images/tools-light.svg" alt="The 65 tools by topic: screening, company research, whole market, options and risk, mutual funds, filings, data for backtests, your account, Tapetide Score" width="100%">
+  </picture>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/sectors-dark.svg">
+    <img src="docs/images/sectors-light.svg" alt="NSE sector index moves from 27 November to 18 December 2026, led by Pharma at 9.4%" width="100%">
+  </picture>
+      <br><strong>See which sectors are moving</strong>
+      <br>Rank about 140 NSE indices over any recent weeks or months.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/company-dark.svg">
+    <img src="docs/images/company-light.svg" alt="TCS quarterly sales from December 2025 to September 2026" width="100%">
+  </picture>
+      <br><strong>Read a company's results</strong>
+      <br>Quarterly and annual numbers, with the date each one was published.
+    </td>
+  </tr>
+</table>
+
+The charts show real answers from this server, drawn for this page. More in [example prompts](#example-prompts).
+
+## Watch the setup
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.youtube.com/watch?v=YkykP5yoyhs"><img src="docs/images/video-claude.webp" alt="Video: ask Claude about Indian stocks" width="100%"></a>
+      <br><strong>Claude: setup and 5 real examples</strong>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.youtube.com/watch?v=DLeO8z0wklQ"><img src="docs/images/video-chatgpt.webp" alt="Video: Indian stock research in ChatGPT" width="100%"></a>
+      <br><strong>ChatGPT: setup guide</strong>
+    </td>
+  </tr>
+</table>
+
+## Two servers, one workflow
+
+<p align="center">
+  <a href="https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pair-dark.svg">
+    <img src="docs/images/pair-light.svg" alt="This data MCP finds the idea. The Strategy Backtesting MCP tests it." width="100%">
+  </picture></a>
+</p>
+
+| | Indian Stock Market Data MCP (this repo) | [Strategy Backtesting MCP](https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp) |
+|---|---|---|
+| Use it to | Research stocks, sectors, funds and filings | Test a trading strategy on past prices |
+| Tools | 65 | 37 |
+| Example | "Which large companies have ROCE over 30% and little debt?" | "Sell the NIFTY straddle at 9:20 with a 25% stop. Test last year." |
+| Plan | Free for your first 7 days, then paid | Paid |
+| Install | `npx -y tapetide-mcp` | `npx -y @tapetide/indian-stock-market-backtesting-mcp` |
+| In Claude | [Add Tapetide](https://claude.ai/directory/connectors/tapetide) | [Add Tapetide Backtesting](https://claude.ai/directory/connectors/tapetide-backtesting) |
+| Learn more | [tapetide.com/mcp](https://tapetide.com/mcp) | [tapetide.com/backtest](https://tapetide.com/backtest) |
+
+One Tapetide account and one token work for both.
 
 ## Works with
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/clients-dark.webp">
+    <img src="docs/images/clients-light.webp" alt="Apps that work with Tapetide: Claude, ChatGPT, Gemini, Grok, Cursor, VS Code, Windsurf, Zed, Kiro, Antigravity, Claude Code, Codex, Gemini CLI, Cline, OpenCode and Command Code" width="100%">
+  </picture>
+</p>
 
 Step-by-step setup guides for every major MCP client:
 
@@ -538,6 +615,8 @@ Set `TAPETIDE_DEBUG=1` for detailed logging to stderr.
 - **[tapetide.com](https://tapetide.com)** — Web platform
 - **[tapetide.com/mcp](https://tapetide.com/mcp)** — MCP documentation & setup guide
 - **[mcp.tapetide.com](https://mcp.tapetide.com)** — Remote MCP endpoint
+- **[tapetide.com/backtest](https://tapetide.com/backtest)** — Backtest a trading strategy
+- **[Strategy Backtesting MCP](https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp)** — The backtesting server's repo
 - **[npm: tapetide-mcp](https://www.npmjs.com/package/tapetide-mcp)** — npm package
 - **[PyPI: tapetide-mcp](https://pypi.org/project/tapetide-mcp/)** — Python package ([source](https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp-python))
 - **[@tapetide_hq](https://x.com/tapetide_hq)** — X (Twitter)
