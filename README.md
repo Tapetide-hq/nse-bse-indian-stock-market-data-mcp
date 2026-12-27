@@ -45,7 +45,7 @@ Or skip the install entirely and add the remote server URL `https://mcp.tapetide
 
 **65 tools** (72 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for every client](https://tapetide.com/mcp)
 
-**Want to test a trading strategy?** [Tapetide Backtesting](https://tapetide.com/backtest) is a separate MCP server that tests options, futures and stock strategies on past NSE and BSE data and reports profit or loss after fees. Runs need a paid plan. Add it [to Claude](https://claude.ai/directory/connectors/tapetide-backtesting), or use `https://backtest-mcp.tapetide.com/mcp` in other clients.
+**Want to test a trading strategy?** [Tapetide Backtesting](https://tapetide.com/backtest) is a separate MCP server that tests options, futures and stock strategies on past NSE and BSE data and reports profit or loss after fees. Runs need a paid plan. The open-source package is [Indian Stock Market Strategy Backtesting MCP](https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp). Add it [to Claude](https://claude.ai/directory/connectors/tapetide-backtesting), or use `https://backtest-mcp.tapetide.com/mcp` in other clients.
 
 ## Works with
 
