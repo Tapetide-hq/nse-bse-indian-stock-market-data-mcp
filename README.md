@@ -24,7 +24,6 @@
     <a href="#example-prompts">Example prompts</a> ·
     <a href="#common-questions">Questions</a> ·
     <a href="https://www.youtube.com/watch?v=YkykP5yoyhs">Video</a> ·
-    <a href="https://tapetide.com/pricing">Pricing</a> ·
     <a href="https://github.com/Tapetide-hq/indian-stock-market-strategy-backtesting-mcp">Backtesting MCP</a>
   </p>
 </div>
@@ -48,7 +47,7 @@ claude mcp add tapetide -e TAPETIDE_TOKEN=your_token_here -- npx -y tapetide-mcp
 
 Or skip the install entirely and add the remote server URL `https://mcp.tapetide.com/mcp` in ChatGPT, Gemini, Grok or any client that supports remote MCP. You sign in with Google.
 
-**65 tools** (72 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **Free for your first 7 days: 100 tool calls a day** · [Setup guides for every client](https://tapetide.com/mcp)
+**65 tools** (72 including aliases) · **about 8,000 NSE/BSE stocks** · **Remote (OAuth) or local (npx / uvx)** · **You can start on the free plan** · [Setup guides for every client](https://tapetide.com/mcp)
 
 ## What you can ask
 
@@ -111,7 +110,6 @@ The charts show real answers from this server, drawn for this page. More in [exa
 | Use it to | Research stocks, sectors, funds and filings | Test a trading strategy on past prices |
 | Tools | 65 | 37 |
 | Example | "Which large companies have ROCE over 30% and little debt?" | "Sell the NIFTY straddle at 9:20 with a 25% stop. Test last year." |
-| Plan | Free for your first 7 days, then paid | Paid |
 | Install | `npx -y tapetide-mcp` | `npx -y @tapetide/indian-stock-market-backtesting-mcp` |
 | In Claude | [Add Tapetide](https://claude.ai/directory/connectors/tapetide) | [Add Tapetide Backtesting](https://claude.ai/directory/connectors/tapetide-backtesting) |
 | Learn more | [tapetide.com/mcp](https://tapetide.com/mcp) | [tapetide.com/backtest](https://tapetide.com/backtest) |
@@ -245,30 +243,6 @@ Same bridge, packaged for Python 3.10+ — [`tapetide-mcp` on PyPI](https://pypi
   }
 }
 ```
-
-## How It Works
-
-```
-┌─────────────────┐     stdio (JSON-RPC)     ┌──────────────────┐     HTTPS      ┌─────────────────────┐
-│  AI Assistant   │ ◄──────────────────────► │  tapetide-mcp    │ ◄────────────► │  mcp.tapetide.com   │
-│  (Claude, etc.) │                           │  (npm package)   │                │  (remote server)     │
-└─────────────────┘                           └──────────────────┘                └─────────────────────┘
-```
-
-The npm package is a lightweight stdio bridge with zero runtime dependencies. It:
-
-- Reads JSON-RPC from stdin, forwards to the remote Tapetide MCP server, writes responses to stdout
-- Auto-detects framing: Content-Length (VS Code, Claude Desktop) or newline-delimited JSON (Kiro, Claude Code)
-- Exchanges your refresh token for a 1-hour HMAC access token, auto-refreshes before expiry
-- Handles SSE responses from the remote server
-- Identifies your MCP client to the remote via `User-Agent`, and echoes the negotiated protocol version
-- Warns on stderr when the server rate-limits a call, naming the retry delay
-- Replays the `Mcp-Session-Id` the server mints at `initialize` on every later request, so the remote can tie a session's calls together
-- Forwards MCP Apps traffic untouched — `resources/list`, `resources/read` and the `_meta.ui` hints on `get_price_history`, `market_heatmap` and `screen_stocks` reach your client exactly as the server sends them
-
-All tools and their logic run on the remote server — the npm package is just the transport layer.
-Because it forwards JSON-RPC verbatim, tools shipped on the remote are available immediately without
-upgrading this package.
 
 ## Authentication
 
@@ -577,27 +551,6 @@ recover in the same turn — but new integrations should use the replacement dir
 | `TAPETIDE_MCP_URL` | No | `https://mcp.tapetide.com` | Override remote server URL |
 | `TAPETIDE_DEBUG` | No | `0` | Set to `1` for debug logging to stderr |
 
-## Rate Limits
-
-Limits are per Tapetide account and identical across all three access methods (OAuth, remote token,
-and this npm bridge) — they follow your plan, not your transport.
-
-| Scope | Free plan | Paid plans |
-|-------|-----------|------------|
-| Per day | 100 tool calls, for the first 7 days after signup | Per your plan, see [tapetide.com/pricing](https://tapetide.com/pricing) |
-| After the first 7 days | Tool calls need a paid plan | No time limit |
-| Per calendar month | No monthly cap | Per your plan (custom on Enterprise) |
-| Burst | 60 tool calls per minute | 60 tool calls per minute |
-
-Only **successful tool calls** consume quota. Protocol traffic (`initialize`, `tools/list`) and
-burst-denied calls are free. Daily and monthly windows reset on IST boundaries.
-
-When a limit is hit, the server replies with a normal JSON-RPC result carrying `isError: true` and a
-message naming the binding cap and its reset time, so your assistant relays it instead of retrying.
-Responses carry `X-RateLimit-Reset`, and denials add `Retry-After`. The numeric quota itself is not
-exposed as a header — check current usage at
-[tapetide.com/settings/tokens](https://tapetide.com/settings/tokens).
-
 ## Common questions
 
 ### Is this the official NSE or BSE MCP server?
@@ -610,7 +563,7 @@ Open the [Tapetide listing in Claude's directory](https://claude.ai/directory/co
 
 ### Is it free?
 
-You get 100 tool calls a day for the first 7 days after you sign up, with no card. After that, tool calls need a [paid plan](https://tapetide.com/pricing).
+You can start on the free plan, with no card.
 
 ### Can it buy or sell shares?
 
