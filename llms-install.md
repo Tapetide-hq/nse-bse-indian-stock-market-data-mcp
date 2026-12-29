@@ -53,10 +53,6 @@ Published on npm as `tapetide-mcp`. No cloning or building required.
 | `TAPETIDE_MCP_URL` | No | `https://mcp.tapetide.com` | Override remote server URL |
 | `TAPETIDE_DEBUG` | No | `0` | Set to `1` for debug logging to stderr |
 
-## How It Works
-
-The local server is a stdio bridge (~450 lines, zero runtime dependencies). It reads JSON-RPC from stdin, forwards requests to the remote Tapetide API at `https://mcp.tapetide.com/mcp` with token-based auth, and writes responses to stdout. All tool logic runs on the remote server.
-
 ## Available Tools (65, 72 including aliases)
 
 The bridge forwards JSON-RPC verbatim, so the live list is always `tools/list` on the server. Ask the
